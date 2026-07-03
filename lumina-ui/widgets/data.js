@@ -16,6 +16,12 @@ function ensureDataStyles() {
 .lumina-table tbody tr:not(.lumina-table-empty):hover {
   background-color: ${luminaTheme.colors.surfaceMuted};
 }
+@media (pointer: coarse) {
+  .lumina-pagination-btn {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+}
 `,
   );
 }
@@ -66,7 +72,9 @@ export function DataTable({
       ]),
       style: cleanStyle({
         width: "100%",
+        maxWidth: "100%",
         overflow: "auto",
+        WebkitOverflowScrolling: "touch",
         border: `1px solid ${luminaTheme.colors.border}`,
         borderRadius: luminaTheme.radius.md,
         backgroundColor: luminaTheme.colors.surface,
@@ -147,6 +155,7 @@ export function Pagination({
   activeStyle = {},
   ...props
 } = {}) {
+  ensureDataStyles();
   const pageCount = Math.max(1, Number(totalPages) || 1);
   const currentPage = clamp(Number(page) || 1, 1, pageCount);
   const pages = paginationRange(currentPage, pageCount, siblingCount, showEdges);
@@ -439,6 +448,7 @@ function paginationButton({
     tag: "button",
     props: {
       type: "button",
+      className: "lumina-pagination-btn",
       disabled,
       "aria-current": active ? "page" : undefined,
       onClick: (event) => {

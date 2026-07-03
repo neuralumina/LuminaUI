@@ -24,6 +24,9 @@ export function Text(content = "", props = {}) {
     lineHeight: lineHeight || "1.5",
     letterSpacing: "0",
     WebkitFontSmoothing: "antialiased",
+    // Long unbroken strings (URLs, tokens) wrap instead of overflowing
+    // narrow screens.
+    overflowWrap: "break-word",
     ...(userStyle || {}),
   };
 
@@ -53,7 +56,15 @@ export function Text(content = "", props = {}) {
 
 export function Heading(props = {}, children = []) {
   const level = props.level ?? 1;
-  const sizes = { 1: 32, 2: 28, 3: 24, 4: 20, 5: 18, 6: 16 };
+  // Fluid sizes: phones get the lower bound, desktops the upper.
+  const sizes = {
+    1: "clamp(24px, 5vw, 32px)",
+    2: "clamp(21px, 4.2vw, 28px)",
+    3: "clamp(19px, 3.6vw, 24px)",
+    4: "clamp(17px, 3vw, 20px)",
+    5: "clamp(16px, 2.7vw, 18px)",
+    6: 16,
+  };
   const content = Array.isArray(children) ? children : [children];
   return Text(content, {
     size: sizes[level] ?? 16,

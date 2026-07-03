@@ -29,6 +29,23 @@ function ensureControlStyles() {
 .lumina-field:hover:not(:disabled) {
   border-color: ${luminaTheme.colors.primary} !important;
 }
+/* iOS Safari zooms into focused inputs whose font-size is below 16px. */
+@media (max-width: 640px) {
+  .lumina-field {
+    font-size: 16px !important;
+  }
+}
+@media (pointer: coarse) {
+  .lumina-button {
+    min-height: 44px !important;
+  }
+  /* Invisible halo that widens the tap target without resizing the track. */
+  .lumina-switch::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+  }
+}
 `,
   );
 }
@@ -82,6 +99,7 @@ export function Button({
     justifyContent: "center",
     gap: "8px",
     padding: "8px 14px",
+    maxWidth: "100%",
     borderRadius: luminaTheme.radius.md,
     cursor: disabled ? "not-allowed" : "pointer",
     fontSize: "14px",

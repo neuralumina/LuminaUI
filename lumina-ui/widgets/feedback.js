@@ -69,7 +69,7 @@ export function Dialog(propsOrChildren = {}, maybeChildren = undefined) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: px(props.padding ?? 20),
+        padding: px(props.padding ?? "min(20px, 4vw)"),
         animation: "lumina-fade-in 150ms ease",
         ...props.overlayStyle,
       }),
@@ -100,7 +100,8 @@ export function Dialog(propsOrChildren = {}, maybeChildren = undefined) {
             zIndex: zIndex + 1,
             width: px(props.width, "min(100%, 420px)"),
             maxWidth: "100%",
-            maxHeight: "calc(100vh - 40px)",
+            // dvh tracks the *visible* viewport on mobile (address bar, keyboard).
+            maxHeight: "calc(100dvh - 40px)",
             overflow: "auto",
             border: `1px solid ${luminaTheme.colors.border}`,
             borderRadius: luminaTheme.radius.xl,
@@ -132,7 +133,7 @@ export function AlertDialog(props = {}) {
         tag: "div",
         props: {
           style: {
-            padding: "22px",
+            padding: "clamp(16px, 4vw, 22px)",
             display: "flex",
             flexDirection: "column",
             gap: "12px",
@@ -204,8 +205,14 @@ export function SnackBar(propsOrChildren = {}, maybeChildren = undefined) {
       style: cleanStyle({
         position: "fixed",
         left: "50%",
-        bottom: props.position === "top" ? undefined : "24px",
-        top: props.position === "top" ? "24px" : undefined,
+        bottom:
+          props.position === "top"
+            ? undefined
+            : "calc(24px + env(safe-area-inset-bottom, 0px))",
+        top:
+          props.position === "top"
+            ? "calc(24px + env(safe-area-inset-top, 0px))"
+            : undefined,
         transform: "translateX(-50%)",
         zIndex: props.zIndex ?? 3000,
         pointerEvents: "auto",

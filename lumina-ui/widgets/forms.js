@@ -23,6 +23,12 @@ function ensureFormStyles() {
 .lumina-field:hover:not(:disabled) {
   border-color: ${luminaTheme.colors.primary} !important;
 }
+/* iOS Safari zooms into focused inputs whose font-size is below 16px. */
+@media (max-width: 640px) {
+  .lumina-field {
+    font-size: 16px !important;
+  }
+}
 `,
   );
 }

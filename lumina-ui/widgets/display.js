@@ -94,6 +94,7 @@ export function Image(props = {}) {
       style: cleanStyle({
         display: "block",
         width: px(width, "100%"),
+        maxWidth: "100%",
         height: px(height, "auto"),
         objectFit: fit,
         borderRadius: radius != null ? px(radius) : luminaTheme.radius.sm,

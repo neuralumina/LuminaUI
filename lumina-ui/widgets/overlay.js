@@ -22,6 +22,12 @@ function ensureOverlayStyles() {
   outline: none;
   box-shadow: 0 0 0 3px ${luminaTheme.colors.focus};
 }
+@media (pointer: coarse) {
+  .lumina-menu-item,
+  .lumina-popup-button {
+    min-height: 44px !important;
+  }
+}
 `,
   );
 }
@@ -127,7 +133,8 @@ export function Overlay(propsOrChildren = {}, maybeChildren = undefined) {
                 position: "relative",
                 zIndex: 1,
                 maxWidth: "min(92vw, 640px)",
-                maxHeight: "calc(100vh - 32px)",
+                // dvh tracks the visible viewport on mobile (address bar, keyboard).
+                maxHeight: "calc(100dvh - 32px)",
                 overflow: "auto",
                 borderRadius: luminaTheme.radius.lg,
                 backgroundColor: luminaTheme.colors.surface,
@@ -216,7 +223,9 @@ export function Popover(propsOrChildren = {}, maybeChildren = undefined) {
               style: cleanStyle({
                 position: "absolute",
                 zIndex,
-                minWidth: px(minWidth),
+                // Never demand more width than the viewport offers.
+                minWidth: `min(${px(minWidth)}, calc(100vw - 32px))`,
+                maxWidth: "calc(100vw - 32px)",
                 width: px(width),
                 borderRadius: luminaTheme.radius.md,
                 backgroundColor: luminaTheme.colors.surface,

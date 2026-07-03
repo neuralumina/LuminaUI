@@ -347,8 +347,9 @@ export function Card(propsOrChildren = {}, maybeChildren = undefined) {
           : luminaTheme.shadow.sm,
         ...(props.decoration || {}),
       },
-      padding: props.padding ?? 16,
+      padding: props.padding ?? "clamp(12px, 2.5vw, 16px)",
       style: {
+        maxWidth: "100%",
         transition: `box-shadow ${luminaTheme.transition}, border-color ${luminaTheme.transition}, transform ${luminaTheme.transition}`,
         ...props.style,
       },

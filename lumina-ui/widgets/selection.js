@@ -21,6 +21,17 @@ function ensureSelectionStyles() {
   outline: none;
   box-shadow: 0 0 0 3px ${luminaTheme.colors.focus};
 }
+/* iOS Safari zooms into focused inputs whose font-size is below 16px. */
+@media (max-width: 640px) {
+  .lumina-combobox-input {
+    font-size: 16px !important;
+  }
+}
+@media (pointer: coarse) {
+  .lumina-combobox-option {
+    min-height: 44px !important;
+  }
+}
 `,
   );
 }
@@ -193,7 +204,9 @@ export function ComboBox({
                 right: 0,
                 top: "calc(100% + 6px)",
                 zIndex: 1100,
-                maxHeight: px(maxHeight),
+                // Cap against the dynamic viewport so the list stays reachable
+                // on small screens with the on-screen keyboard open.
+                maxHeight: `min(${px(maxHeight)}, 60dvh)`,
                 overflowY: "auto",
                 border: `1px solid ${luminaTheme.colors.border}`,
                 borderRadius: luminaTheme.radius.md,

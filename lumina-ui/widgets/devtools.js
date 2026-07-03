@@ -8,8 +8,8 @@ function injectDevToolsStyles() {
 .lumina-devtools-btn {
   all: initial;
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  right: calc(20px + env(safe-area-inset-right, 0px));
   z-index: 99999;
   display: flex;
   align-items: center;
@@ -42,11 +42,12 @@ function injectDevToolsStyles() {
 .lumina-devtools-panel {
   all: initial;
   position: fixed;
-  bottom: 76px;
-  right: 20px;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  right: calc(20px + env(safe-area-inset-right, 0px));
   z-index: 99998;
   width: min(480px, calc(100vw - 32px));
   max-height: min(520px, calc(100vh - 100px));
+  max-height: min(520px, calc(100dvh - 100px));
   display: flex;
   flex-direction: column;
   background: #0f172a;

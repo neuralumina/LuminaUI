@@ -161,7 +161,9 @@ export function GridView(propsOrChildren = {}, maybeChildren = undefined) {
         display: "grid",
         gridTemplateColumns: columns
           ? `repeat(${columns}, minmax(0, 1fr))`
-          : `repeat(auto-fit, minmax(${px(minColumnWidth)}, 1fr))`,
+          : // min(…, 100%) keeps tracks from forcing horizontal overflow when
+            // the container is narrower than one full column.
+            `repeat(auto-fit, minmax(min(${px(minColumnWidth)}, 100%), 1fr))`,
         gap: px(gap),
         overflow: "auto",
         WebkitOverflowScrolling: "touch",
