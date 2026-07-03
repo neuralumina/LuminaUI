@@ -1,6 +1,8 @@
 import {
+  childList,
   cleanStyle,
   edgeInsets,
+  hasChildren,
   luminaTheme,
   normalizeWidgetArgs,
   omitProps,
@@ -69,7 +71,7 @@ export function ListView(propsOrChildren = {}, maybeChildren = undefined) {
     style = {},
   } = props;
   const isHorizontal = direction === "horizontal";
-  const children = givenChildren.length
+  const children = hasChildren(givenChildren)
     ? givenChildren
     : items.length
       ? items.flatMap((item, index) => {
@@ -133,7 +135,7 @@ export function GridView(propsOrChildren = {}, maybeChildren = undefined) {
     empty,
     style = {},
   } = props;
-  const children = givenChildren.length
+  const children = hasChildren(givenChildren)
     ? givenChildren
     : items.length
       ? items.map((item, index) =>
@@ -196,7 +198,7 @@ export function CustomScrollView(
         ...props.style,
       }),
     },
-    children: children.length ? children : props.slivers || [],
+    children: hasChildren(children) ? children : props.slivers || [],
     key: props.key,
   };
 }
@@ -226,7 +228,9 @@ export function PageView(propsOrChildren = {}, maybeChildren = undefined) {
     propsOrChildren,
     maybeChildren,
   );
-  const children = givenChildren.length ? givenChildren : props.pages || [];
+  const children = childList(
+    hasChildren(givenChildren) ? givenChildren : props.pages || [],
+  );
   const isVertical = props.direction === "vertical";
 
   return {
@@ -282,7 +286,7 @@ export function SliverAppBar(propsOrChildren = {}, maybeChildren = undefined) {
         ...props.style,
       }),
     },
-    children: children.length ? children : [props.title || ""],
+    children: hasChildren(children) ? children : [props.title || ""],
     key: props.key,
   };
 }

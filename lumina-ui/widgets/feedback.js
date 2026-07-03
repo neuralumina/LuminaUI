@@ -1,6 +1,7 @@
 import {
   cleanStyle,
   ensureGlobalStyle,
+  hasChildren,
   luminaTheme,
   normalizeWidgetArgs,
   omitProps,
@@ -228,7 +229,7 @@ export function SnackBar(propsOrChildren = {}, maybeChildren = undefined) {
       {
         tag: "div",
         props: { style: { flex: 1 } },
-        children: children.length ? children : [props.message || ""],
+        children: hasChildren(children) ? children : [props.message || ""],
       },
       props.action || null,
     ],

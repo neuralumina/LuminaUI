@@ -2,6 +2,7 @@ import {
   cleanStyle,
   edgeInsets,
   ensureGlobalStyle,
+  hasChildren,
   luminaTheme,
   normalizeWidgetArgs,
   omitProps,
@@ -60,7 +61,21 @@ export function Overlay(propsOrChildren = {}, maybeChildren = undefined) {
         "panelStyle",
         "panelRole",
         "closeOnEscape",
+        // Handled by the panel below; spreading it here too would double-fire.
+        "onKeyDown",
       ]),
+      onKeyDown: panel
+        ? undefined
+        : (event) => {
+            if (props.onKeyDown) props.onKeyDown(event);
+            if (
+              event.key === "Escape" &&
+              props.closeOnEscape !== false &&
+              onDismiss
+            ) {
+              onDismiss(event);
+            }
+          },
       role: props.role || (modal ? "presentation" : undefined),
       "aria-hidden": hidden ? "true" : undefined,
       style: cleanStyle({
@@ -228,7 +243,7 @@ export function Menu(propsOrChildren = {}, maybeChildren = undefined) {
     maybeChildren,
   );
   const { items = [], onSelect, value, dense = false, style = {} } = props;
-  const children = givenChildren.length
+  const children = hasChildren(givenChildren)
     ? givenChildren
     : items.map((item, index) =>
         item.separator
@@ -236,7 +251,9 @@ export function Menu(propsOrChildren = {}, maybeChildren = undefined) {
           : MenuItem({
               ...item,
               key: item.key ?? item.value ?? index,
-              selected: item.selected ?? item.value === value,
+              selected:
+                item.selected ??
+                (value !== undefined && item.value === value),
               dense,
               onSelect: (selectedValue, selectedItem, event) => {
                 if (item.onSelect)

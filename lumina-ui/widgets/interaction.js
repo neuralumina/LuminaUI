@@ -1,4 +1,5 @@
 import {
+  childList,
   cleanStyle,
   luminaTheme,
   normalizeWidgetArgs,
@@ -54,6 +55,8 @@ export function GestureDetector(
         if (props.onLongPress) {
           clearLongPress(event);
           const { el, state } = gestureStateOf(event);
+          state.startX = event.clientX ?? 0;
+          state.startY = event.clientY ?? 0;
           const pointerId = event.pointerId;
           if (typeof window !== "undefined" && window.addEventListener) {
             const onPointerDone = (pointerEvent) => {
@@ -80,8 +83,18 @@ export function GestureDetector(
         }
       },
       onPointerMove: (event) => {
-        clearLongPress(event);
-        if (props.onPanUpdate) props.onPanUpdate(event);
+        // Tolerate small jitter (touch input rarely holds perfectly still);
+        // only cancel a pending long press once movement exceeds the slop.
+        const { state } = gestureStateOf(event);
+        if (state.timer) {
+          const dx = (event.clientX ?? 0) - (state.startX ?? 0);
+          const dy = (event.clientY ?? 0) - (state.startY ?? 0);
+          if (Math.hypot(dx, dy) > 10) clearLongPress(event);
+        }
+        // Pan means dragging: ignore hover moves with no button pressed.
+        if (props.onPanUpdate && (event.buttons === undefined || event.buttons > 0)) {
+          props.onPanUpdate(event);
+        }
       },
       onPointerUp: (event) => {
         clearLongPress(event);
@@ -132,7 +145,7 @@ export function AbsorbPointer(propsOrChildren = {}, maybeChildren = undefined) {
     },
     children: absorbing
       ? [
-          ...children,
+          ...childList(children),
           {
             tag: "div",
             props: {
@@ -176,10 +189,11 @@ export function IgnorePointer(propsOrChildren = {}, maybeChildren = undefined) {
 
 export function Dismissible(propsOrChildren = {}, maybeChildren = undefined) {
   const [props, children] = normalizeWidgetArgs(propsOrChildren, maybeChildren);
-  let startX = 0;
-  let startY = 0;
   const threshold = props.threshold ?? 80;
 
+  // Swipe start is stored on the DOM element (like GestureDetector's state):
+  // handlers are recreated on every render, so closure variables would reset
+  // mid-swipe and produce deltas measured from (0, 0).
   return {
     tag: "div",
     props: {
@@ -187,23 +201,33 @@ export function Dismissible(propsOrChildren = {}, maybeChildren = undefined) {
       tabIndex: props.tabIndex ?? 0,
       onClick: props.onClick,
       onPointerDown: (event) => {
-        startX = event.clientX ?? 0;
-        startY = event.clientY ?? 0;
+        const el = event.currentTarget || event.target;
+        if (el) {
+          el.__luminaDismiss = {
+            x: event.clientX ?? 0,
+            y: event.clientY ?? 0,
+          };
+        }
         if (props.onPointerDown) props.onPointerDown(event);
       },
       onPointerUp: (event) => {
-        const dx = (event.clientX ?? 0) - startX;
-        const dy = (event.clientY ?? 0) - startY;
-        const horizontal = Math.abs(dx) >= threshold;
-        const vertical = Math.abs(dy) >= threshold;
-        const direction = props.direction || "horizontal";
-        const dismissed =
-          direction === "any" ||
-          (direction === "horizontal" && horizontal) ||
-          (direction === "vertical" && vertical) ||
-          (direction === "startToEnd" && dx >= threshold) ||
-          (direction === "endToStart" && dx <= -threshold);
-        if (dismissed && props.onDismissed) props.onDismissed(event);
+        const el = event.currentTarget || event.target;
+        const start = el ? el.__luminaDismiss : null;
+        if (el) el.__luminaDismiss = null;
+        if (start) {
+          const dx = (event.clientX ?? 0) - start.x;
+          const dy = (event.clientY ?? 0) - start.y;
+          const horizontal = Math.abs(dx) >= threshold;
+          const vertical = Math.abs(dy) >= threshold;
+          const direction = props.direction || "horizontal";
+          const dismissed =
+            (direction === "any" && (horizontal || vertical)) ||
+            (direction === "horizontal" && horizontal) ||
+            (direction === "vertical" && vertical) ||
+            (direction === "startToEnd" && dx >= threshold) ||
+            (direction === "endToStart" && dx <= -threshold);
+          if (dismissed && props.onDismissed) props.onDismissed(event);
+        }
         if (props.onPointerUp) props.onPointerUp(event);
       },
       onKeyDown: (event) => {

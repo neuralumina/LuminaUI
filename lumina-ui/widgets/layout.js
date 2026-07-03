@@ -5,6 +5,7 @@ import {
   edgeInsets,
   flexCrossAlignment,
   flexMainAlignment,
+  hasChildren,
   luminaTheme,
   normalizeWidgetArgs,
   px,
@@ -189,7 +190,7 @@ export function SizedBox(propsOrChildren = {}, maybeChildren = undefined) {
   const finalStyle = cleanStyle({
     width: px(props.width),
     height: px(props.height),
-    display: children.length ? undefined : "block",
+    display: hasChildren(children) ? undefined : "block",
     flexShrink: 0,
     ...props.style,
   });

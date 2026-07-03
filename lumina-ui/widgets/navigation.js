@@ -1,5 +1,6 @@
 import {
   cleanStyle,
+  hasChildren,
   luminaTheme,
   normalizeWidgetArgs,
   omitProps,
@@ -70,7 +71,7 @@ export function AppBar(propsOrChildren = {}, maybeChildren = undefined) {
         ...props.style,
       }),
     },
-    children: children.length
+    children: hasChildren(children)
       ? children
       : [
           props.leading || null,
@@ -113,7 +114,10 @@ export function TabBar({
       }),
     },
     children: tabs.map((tab, index) => {
-      const selected = value === tab.value || value === index;
+      // Guard against value === undefined matching tabs without a value,
+      // which would render every tab as selected.
+      const selected =
+        value !== undefined && (value === tab.value || value === index);
       return {
         tag: "button",
         props: {
@@ -189,7 +193,8 @@ export function BottomNavigationBar({
       }),
     },
     children: items.map((item, index) => {
-      const selected = value === item.value || value === index;
+      const selected =
+        value !== undefined && (value === item.value || value === index);
       return {
         tag: "button",
         props: {
@@ -278,7 +283,8 @@ export function NavigationRail({
       }),
     },
     children: items.map((item, index) => {
-      const selected = value === item.value || value === index;
+      const selected =
+        value !== undefined && (value === item.value || value === index);
       return {
         tag: "button",
         props: {

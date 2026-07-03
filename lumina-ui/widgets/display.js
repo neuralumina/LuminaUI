@@ -1,5 +1,7 @@
 import {
+  childList,
   cleanStyle,
+  hasChildren,
   luminaTheme,
   normalizeWidgetArgs,
   omitProps,
@@ -126,7 +128,7 @@ export function CircleAvatar(propsOrChildren = {}, maybeChildren = undefined) {
           fit: "cover",
         }),
       ]
-    : children.length
+    : hasChildren(children)
       ? children
       : [String(initials || "?").slice(0, 2).toUpperCase()];
 
@@ -229,7 +231,7 @@ export function Badge(propsOrChildren = {}, maybeChildren = undefined) {
       }),
     },
     children: [
-      ...children,
+      ...childList(children),
       {
         tag: "span",
         props: {
@@ -355,7 +357,7 @@ export function FittedBox(propsOrChildren = {}, maybeChildren = undefined) {
         ...props.style,
       }),
     },
-    children: children.map((child) =>
+    children: childList(children).map((child) =>
       child && typeof child === "object" && child.tag
         ? {
             ...child,

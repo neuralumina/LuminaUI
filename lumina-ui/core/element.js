@@ -1,4 +1,4 @@
-import { addWrappedListener, removeWrappedListener } from "./handlers.js";
+import { addWrappedListener } from "./handlers.js";
 
 export function createElement(tag, props = {}) {
   const { children, style, className, dataset, key, ...rest } = props;
@@ -85,11 +85,11 @@ export function Fragment({ children }) {
   if (children) {
     const childrenArray = Array.isArray(children) ? children : [children];
     childrenArray.forEach((child) => {
+      if (child === null || child === undefined) return;
       if (child instanceof Node) fragment.appendChild(child);
       else if (typeof child === "object" && child._dom) {
         fragment.appendChild(child._dom);
-      } else if (child !== null && child !== undefined)
-        fragment.appendChild(document.createTextNode(String(child)));
+      } else fragment.appendChild(document.createTextNode(String(child)));
     });
   }
   return fragment;

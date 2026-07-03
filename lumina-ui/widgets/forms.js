@@ -1,9 +1,11 @@
 import {
   applyFieldFocus,
+  childList,
   cleanStyle,
   clearFieldFocus,
   ensureGlobalStyle,
   fieldStyle,
+  hasChildren,
   luminaTheme,
   normalizeWidgetArgs,
   omitProps,
@@ -97,7 +99,7 @@ export function FormField(propsOrChildren = {}, maybeChildren = undefined) {
             ],
           }
         : null,
-      ...children,
+      ...childList(children),
       helperText || errorText
         ? {
             tag: "span",
@@ -177,7 +179,7 @@ export function RadioGroup(propsOrChildren = {}, maybeChildren = undefined) {
     maybeChildren,
   );
   const options = props.options || [];
-  const children = givenChildren.length
+  const children = hasChildren(givenChildren)
     ? givenChildren
     : options.map((option) =>
         Radio({

@@ -17,7 +17,7 @@ export function createState(initialValue, forceUpdate = null) {
       captureStateError(e, { phase: "compute" });
       return;
     }
-    if (nextValue !== value) {
+    if (!Object.is(nextValue, value)) {
       value = nextValue;
       subs.forEach((fn) => {
         try {
@@ -89,7 +89,7 @@ export function createStore(reducer, initialState) {
       captureStateError(e, { phase: "dispatch" });
       return;
     }
-    if (nextState !== state) {
+    if (!Object.is(nextState, state)) {
       state = nextState;
       listeners.forEach((fn) => {
         try {

@@ -365,8 +365,14 @@ function updateProps(dom, oldProps = {}, newProps = {}) {
       key === "disabled" ||
       key === "selected"
     ) {
+      // Only write when the DOM has actually diverged: assigning
+      // input.value resets the caret position even for an identical string.
       try {
-        dom[key] = value;
+        const changed =
+          key === "value"
+            ? String(dom.value ?? "") !== String(value ?? "")
+            : dom[key] !== value;
+        if (changed) dom[key] = value;
       } catch (e) {
         dom.setAttribute(key, String(value));
       }

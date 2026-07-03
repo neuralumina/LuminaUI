@@ -1,5 +1,6 @@
 import {
   cleanStyle,
+  hasChildren,
   luminaTheme,
   normalizeWidgetArgs,
   omitProps,
@@ -151,7 +152,7 @@ export function Link(propsOrChildren = {}, maybeChildren = undefined) {
         ...style,
       }),
     },
-    children: children.length ? children : [label ?? String(to)],
+    children: hasChildren(children) ? children : [label ?? String(to)],
     key: props.key,
   };
 }

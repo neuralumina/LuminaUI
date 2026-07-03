@@ -119,6 +119,21 @@ export function childrenOf(children) {
   return Array.isArray(children) ? children : [children];
 }
 
+// `childrenOf` can return a lazy thunk instead of an array. Widgets that
+// need to inspect or extend the child list use these helpers so a thunk
+// isn't spread, mapped, or `.length`-checked directly.
+export function hasChildren(children) {
+  return (
+    typeof children === "function" ||
+    (Array.isArray(children) && children.length > 0)
+  );
+}
+
+export function childList(children) {
+  if (typeof children === "function") return [children];
+  return Array.isArray(children) ? children : [children];
+}
+
 export function when(condition, factory) {
   return condition ? factory() : null;
 }
