@@ -18,6 +18,7 @@
     "lumina-ui/widgets",
     "scripts",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "sideEffects": false,
