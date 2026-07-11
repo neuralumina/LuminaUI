@@ -5,12 +5,12 @@
 **Flutter's widget model for the plain-JavaScript web.**
 No JSX. No build step. Zero dependencies.
 
-[![CI](https://github.com/AmelCMM/LuminaUI/actions/workflows/ci.yml/badge.svg)](https://github.com/AmelCMM/LuminaUI/actions/workflows/ci.yml)
+[![CI](https://github.com/NeuraLumina/LuminaUI/actions/workflows/ci.yml/badge.svg)](https://github.com/NeuraLumina/LuminaUI/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/%40neuralumina%2Flumina-ui)](https://www.npmjs.com/package/@neuralumina/lumina-ui)
 [![license](https://img.shields.io/npm/l/%40neuralumina%2Flumina-ui)](LICENSE)
 ![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
-[**Documentation**](https://luminaui.neuralumina.com) · [Tutorial](https://luminaui.neuralumina.com) · [Widget reference](https://luminaui.neuralumina.com) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/AmelCMM/LuminaUI/releases)
+[**Documentation**](https://luminaui.neuralumina.com) · [Tutorial](https://luminaui.neuralumina.com) · [Widget reference](https://luminaui.neuralumina.com) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/NeuraLumina/LuminaUI/releases)
 
 </div>
 
@@ -124,7 +124,7 @@ product grid, cart drawer, checkout, inventory management — built entirely
 from LuminaUI widgets:
 
 ```bash
-git clone https://github.com/AmelCMM/LuminaUI.git
+git clone https://github.com/NeuraLumina/LuminaUI.git
 cd LuminaUI
 python3 -m http.server 4173   # then open http://127.0.0.1:4173/
 ```

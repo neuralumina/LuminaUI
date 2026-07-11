@@ -105,8 +105,8 @@ First release published under the `@neuralumina` scope.
   accessibility, feedback, forms, navigation, and animation.
 - Ecommerce demo application with responsive layout.
 
-[0.2.0]: https://github.com/AmelCMM/LuminaUI/releases/tag/v0.2.0
-[0.1.4]: https://github.com/AmelCMM/LuminaUI/compare/b2fe3f4...bcf7408
-[0.1.3]: https://github.com/AmelCMM/LuminaUI/compare/e93acfe...b2fe3f4
-[0.1.2]: https://github.com/AmelCMM/LuminaUI/compare/e93acfe...b2fe3f4
-[0.1.1]: https://github.com/AmelCMM/LuminaUI/commits/e93acfe
+[0.2.0]: https://github.com/NeuraLumina/LuminaUI/releases/tag/v0.2.0
+[0.1.4]: https://github.com/NeuraLumina/LuminaUI/compare/b2fe3f4...bcf7408
+[0.1.3]: https://github.com/NeuraLumina/LuminaUI/compare/e93acfe...b2fe3f4
+[0.1.2]: https://github.com/NeuraLumina/LuminaUI/compare/e93acfe...b2fe3f4
+[0.1.1]: https://github.com/NeuraLumina/LuminaUI/commits/e93acfe
